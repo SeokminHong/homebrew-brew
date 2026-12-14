@@ -5,6 +5,13 @@ class Kfind < Formula
   sha256 "3147d2c34c4c4827856f5275f1015ab894a70a7c91168508eff27a2c226e1173"
   license :cannot_represent
 
+  bottle do
+    root_url "https://github.com/SeokminHong/homebrew-brew/releases/download/kfind-2.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "54ed785f670dedf92ff4fa50dd06b9a0bd6c73f5083ea60ca576d4133b60ae35"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "31469fc4ec1d23cf074b823cf5f6872ca9b855d3c5e9e9cfca413b356a277ec5"
+    sha256 cellar: :any,                 x86_64_linux:  "d2004cd61a0d5177fd2348c7b58e842587c9e3a7b21e943e05787d428f45186b"
+  end
+
   depends_on "rustup" => :build
 
   resource "full-pos-lexicon" do
