@@ -1,32 +1,25 @@
 class Kfind < Formula
   desc "Fast Korean lemma and inflection search for code and documents"
   homepage "https://github.com/kfind-project/kfind"
-  url "https://github.com/kfind-project/kfind/releases/download/v2.2.0/kfind-2.2.0.tar.gz"
-  sha256 "c7f027c48f943b9a5b440e5069d265812b4ba343ae2d72abd19683c921dfb6b0"
+  url "https://github.com/kfind-project/kfind/releases/download/v2.3.0/kfind-2.3.0.tar.gz"
+  sha256 "3764ddc15edb7bf7e66dfe9d8987d326f2a115d07e89101e18210c1150ee2891"
   license :cannot_represent
-
-  bottle do
-    root_url "https://github.com/SeokminHong/homebrew-brew/releases/download/kfind-2.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "73c4becc887df1b5600bab0029258192116ec66a6e5f91e457a800e4e7a9b6c6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "61100bbe3b196d2f0bfb2a8e54dd8ab6e89fdb2506c2b6a91cbfffcda7ce20fd"
-    sha256 cellar: :any,                 x86_64_linux:  "191ef192c7df4ae774532ac4681a5180fb669d363a204a3e01a84c8e38b36378"
-  end
 
   depends_on "rustup" => :build
 
   resource "full-pos-lexicon" do
-    url "https://github.com/kfind-project/kfind/releases/download/v2.2.0/kfind-full-pos-2.2.0.tar.gz"
+    url "https://github.com/kfind-project/kfind/releases/download/v2.3.0/kfind-full-pos-2.3.0.tar.gz"
     sha256 "31bc8760c9d7408f99686afea2cdfa268af9bd2514152e16ebfc1d45e978c6c9"
   end
 
   resource "component-resource" do
-    url "https://github.com/kfind-project/kfind/releases/download/v2.2.0/kfind-component-2.2.0.tar.gz"
-    sha256 "82346c4b610b3623fd170fc5f270903ff3c66334db32330b26665ce2085cd346"
+    url "https://github.com/kfind-project/kfind/releases/download/v2.3.0/kfind-component-2.3.0.tar.gz"
+    sha256 "be5d6ac1295718404533a1267cbecb45e4e3b33c51c5265fdf731304fb1eac13"
   end
 
   resource "distribution-assets" do
-    url "https://github.com/kfind-project/kfind/releases/download/v2.2.0/kfind-assets-2.2.0.tar.gz"
-    sha256 "c6cd109b34ea05a3a34a95df52e68329692fbe54b89127f5ee376759dc1e0516"
+    url "https://github.com/kfind-project/kfind/releases/download/v2.3.0/kfind-assets-2.3.0.tar.gz"
+    sha256 "22568b3c8f5333e3ff103b71902cea8da14597fcbd02a2cc600b06deda956d0d"
   end
 
   def install
@@ -83,7 +76,7 @@ class Kfind < Formula
     assert_match "대학교를 방문했다.", shell_output("#{bin}/kfind 학교 #{component}")
     data_check = shell_output("#{bin}/kfind --check-data --json --data-dir #{pkgshare}")
     assert_match '"status":"ok"', data_check
-    assert_match '"resource_version":"2.2.0"', data_check
+    assert_match '"resource_version":"2.3.0"', data_check
 
     assert_predicate pkgshare/"skills/kfind/SKILL.md", :file?
     assert_predicate pkgshare/"predicates.enriched.tsv", :file?
